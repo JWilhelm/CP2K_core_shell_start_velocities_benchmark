@@ -1,0 +1,53 @@
+diff --git a/src/motion/md_vel_utils.F b/src/motion/md_vel_utils.F
+index 3a968c263..94e506c1c 100644
+--- a/src/motion/md_vel_utils.F
++++ b/src/motion/md_vel_utils.F
+@@ -1048,13 +1048,16 @@ CONTAINS
+          ! particles have moved, and for core-shell model this means
+          ! the cores and shells must also move by the same amount. The
+          ! shell positions will then be optimised if needed
+-         shell_index = particles(iatom)%shell_index
+-         IF (shell_index /= 0) THEN
+-            core_particles(shell_index)%r(:) = core_particles(shell_index)%r(:) + &
+-                                               dr(:, iatom)
+-            shell_particles(shell_index)%r(:) = shell_particles(shell_index)%r(:) + &
+-                                                dr(:, iatom)
+-         END IF
++         DO iatom = 1, natoms
++            shell_index = particles(iatom)%shell_index
++            IF (shell_index /= 0) THEN
++               core_particles(shell_index)%r(:) = core_particles(shell_index)%r(:) + &
++                                                  dr(:, iatom)
++               shell_particles(shell_index)%r(:) = shell_particles(shell_index)%r(:) + &
++                                                   dr(:, iatom)
++            END IF
++         END DO
++         CALL clone_core_shell_vel(particles, shell_particles, core_particles)
+          CALL optimize_shell_core(force_env, &
+                                   particles, &
+                                   shell_particles, &
+@@ -1249,6 +1252,7 @@ CONTAINS
+       ! Initialize the core and the shell velocity. Atom velocities are just
+       ! copied so that the initial relative core-shell velocity is zero.
+       IF (shell_present) THEN
++         CALL clone_core_shell_vel(part, shell_part, core_part)
+          CALL optimize_shell_core(force_env, part, shell_part, core_part, globenv)
+       END IF
+    END SUBROUTINE generate_velocities
+diff --git a/src/motion/shell_opt.F b/src/motion/shell_opt.F
+index 2bae93495..171661cbe 100644
+--- a/src/motion/shell_opt.F
++++ b/src/motion/shell_opt.F
+@@ -154,12 +154,6 @@ CONTAINS
+             tmp%shell_vel(1:3, i) = tmp%vel(1:3, iat)
+             tmp%core_vel(1:3, i) = tmp%vel(1:3, iat)
+          END DO
+-      ELSE
+-         DO i = 1, nshell
+-            iat = shell_particle_set(i)%atom_index
+-            shell_particle_set(i)%v(1:3) = particle_set(iat)%v(1:3)
+-            core_particle_set(i)%v(1:3) = particle_set(iat)%v(1:3)
+-         END DO
+       END IF
+ 
+       CALL timestop(handle)

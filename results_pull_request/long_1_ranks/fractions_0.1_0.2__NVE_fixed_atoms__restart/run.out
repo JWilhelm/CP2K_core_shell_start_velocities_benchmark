@@ -1,0 +1,1094 @@
+ *******************************************************************************
+ *                            RESTART INFORMATION                              *
+ *******************************************************************************
+ *                                                                             *
+ *    RESTART FILE NAME: ../../../prepared/fractions_0.1_0.2/run-1.restart     *
+ *                                                                             *
+ * RESTARTED QUANTITIES:                                                       *
+ *                       CELL                                                  *
+ *                       COORDINATES                                           *
+ *                       RANDOM NUMBER GENERATOR                               *
+ *                       VELOCITIES                                            *
+ *                       SHELL COORDINATES                                     *
+ *                       CORE COORDINATES                                      *
+ *                       SHELL VELOCITIES                                      *
+ *                       CORE VELOCITIES                                       *
+ *                       MD AVERAGES                                           *
+ *                       REAL TIME PROPAGATION                                 *
+ *                       PINT BEAD POSITIONS                                   *
+ *                       PINT BEAD VELOCITIES                                  *
+ *                       PINT NOSE THERMOSTAT                                  *
+ *                       PINT GLE THERMOSTAT                                   *
+ *                       HELIUM BEAD POSITIONS                                 *
+ *                       HELIUM PERMUTATION STATE                              *
+ *                       HELIUM FORCES ON SOLUTE                               *
+ *                       HELIUM RNG STATE                                      *
+ *******************************************************************************
+
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-23 00:25:04.606
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2063302
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      527d552
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-23 00:21:06
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             221379708     221379708     221379708     221379708
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              150438372     150438372     150438372     150438372
+ MEMORY| Slab                 38240200      38240200      38240200      38240200
+ MEMORY| SReclaimable         33178884      33178884      33178884      33178884
+ MEMORY| MemLikelyFree       394539628     394539628     394539628     394539628
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                               SPME
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         32        32        32
+ EWALD| Spline interpolation order                                             6
+
+ *** WARNING in force_fields_all.F:2177 :: CORE-SHELL model defined for ***
+ *** KIND (U) ignoring charge definition!                               ***
+
+
+ *** WARNING in force_fields_all.F:2177 :: CORE-SHELL model defined for ***
+ *** KIND (O) ignoring charge definition!                               ***
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ *** WARNING in atoms_input.F:326 :: Overwriting shell coordinates. Active ***
+ *** coordinates READ from &SHELL_COORD section.                           ***
+
+
+ *** WARNING in atoms_input.F:377 :: Overwriting cores coordinates. Active ***
+ *** coordinates READ from &CORE_COORD section.                            ***
+
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                       NVE
+ MD_PAR| Number of time steps                                               2000
+ MD_PAR| Time step [fs]                                                 0.500000
+ MD_PAR| Temperature [K]                                              300.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Constraints activated
+ MD_PAR| Tolerance for shake                                            0.000001
+ MD_PAR| Print MD information every                                  100 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates       2000                                    run-pos-1.xyz
+ MD_PAR| Velocities           1                                    run-vel-1.xyz
+ MD_PAR| Energies             1                                       run-1.ener
+ MD_PAR| Dump              2000                                    run-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.04911535917E+09   1.07794233680E+09   1.08111819453E+09
+ ROT|      x              0.517669316346     -0.385180059644     -0.763973036544
+ ROT|      y              0.625775826061      0.779383629549      0.031076896712
+ ROT|      z              0.583457877170     -0.494163413907      0.644499360685
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                         96
+ DOF| Number of intramolecular constraints                                    72
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                     213
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                      246.936267
+ MD_VEL| COM velocity             0.0000069976    -0.0000173669    -0.0000099825
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.395190007955847
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.118395190008E+03
+ MD_INI| Kinetic energy [hartree]                             0.844847656742E-01
+ MD_INI| Temperature [K]                                              250.499034
+ MD_INI| Pressure [bar]                                       1.913507549076E+04
+ MD_INI| Cell volume [bohr^3]                                 8.826166410912E+03
+ MD_INI| Cell volume [ang^3]                                  1.307902905856E+03
+ MD_INI| Cell lengths [bohr]      2.06660450E+01  2.06660450E+01  2.06660450E+01
+ MD_INI| Cell lengths [ang]       1.09360000E+01  1.09360000E+01  1.09360000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.394296157010842
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.392765563223719
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.390838129963214
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.388888873216501
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.387266901248807
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.386145602652618
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.385449376054993
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.384889802667885
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.384096460251811
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.382781808849813
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.380870689484595
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.378535464259585
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.376122952870077
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.374006559244947
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.372428009003045
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.371398824239321
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.370703028210698
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.369997772923540
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.368965842535943
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.367451335220977
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.365520195225201
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.363420740419372
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.361464748856406
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.359884531203619
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.358731644144029
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.357860011329734
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.356999129331427
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.355881797703006
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.354367681048728
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.352504522248779
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.350503456742871
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.348638599588440
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.347119662299747
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.345996132881368
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.345135071270420
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.344282985981550
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.343183175991442
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.341691046245074
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.339839255528688
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.337819878155017
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.335893530699366
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.334267658575101
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.332997046968472
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.331951809423259
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.330867442072702
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.329452344866070
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.327508122288805
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.325010492949929
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.322113694615979
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.319083113404190
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.316179487326025
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.313548081617057
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.311160792782147
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.308828560768092
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.306284344362240
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.303295362361268
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.299758562171178
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.295741085339301
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.291450767597041
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.287152065337636
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.283063690259809
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.279278151072845
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.275737145928872
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.272263566396049
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.268638215118131
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.264685666996826
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.260338631153843
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.255654291563275
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.250783646743770
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.245908654027374
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.241173606599261
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.236636815178144
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.232259346051364
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.227930358059638
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.223515405328101
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.218909482957457
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.214071913698263
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.209036833271028
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.203896447251253
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.198765643286492
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.193743698897180
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.188884766805700
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.184183746893552
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.179584938890542
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.175007180344977
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.170375283382981
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.165649533045297
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.160837483020316
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.155991394579331
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.151183442144770
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.146473560753265
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.141879513753139
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.137361919890708
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.132833020655454
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.128185376646996
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.123331143474246
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.118240252083382
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.112952757123651
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.107567654126854
+
+ ----------------------------
+ MD STEP:          100 / 2000
+ ----------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.102201259918701
+
+ MD| ***************************************************************************
+ MD| Step number                                                             100
+ MD| Time [fs]                                                         50.000000
+ MD| Conserved quantity [hartree]                            -0.117965490879E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.008437             0.009150
+ MD| Energy drift per atom [K]           0.101743534732E+04   0.354256932722E+03
+ MD| Potential energy [hartree]         -0.118102201260E+03  -0.118288003032E+03
+ MD| Kinetic energy [hartree]            0.130270079852E+00   0.113793767598E+00
+ MD| Temperature [K]                             386.253414           337.400816
+ MD| Pressure [bar]                      2.117993592210E+04   1.874000835074E+04
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     155
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.096935458914373
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.091775804181594
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.086638214762786
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.081376631736930
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.075839755577562
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.069938227914520
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.063690352210642
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.057226077495500
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.050742587375993
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.044427606238855
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.038376913757673
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.032549672328429
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.026772692206407
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.020805865080405
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.014437790585134
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.007574921101337
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.000285956272194
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.992780650668607
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.985325787307971
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.978136546484563
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.971281289119560
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.964649015756123
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.957993047958070
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.951028999162361
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.943557365210040
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.935551841248611
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.927173806311060
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.918709922489114
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.910458669421928
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.902608794622012
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.895164069538623
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.887948070785200
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.880684669169312
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.873120663573957
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.865133008045063
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.856785683042119
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.848296506421406
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.839940911061234
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.831928603749333
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.824311870527168
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.816962381625302
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.809629935435794
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.802054540727966
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.794080469359102
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.785723716770235
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.777160318837758
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.768642950773767
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.760384835066333
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.752460274835130
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.744770345167126
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.737082161078746
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.729135550633828
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.720757350397776
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.711943597279628
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.702864233449958
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.693793229572009
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.684992863904768
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.676600218930901
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.668568726769365
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.660686354639893
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.652666590716251
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.644266093937290
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.635387684418646
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.626110405833259
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.616654109968664
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.607281204912340
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.598186886724449
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.589423347943068
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.580883892162461
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.572354291699980
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.563604866255048
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.554483072943327
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.544965892783921
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.535158400966111
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.525239669157969
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.515386322213828
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.505705684597928
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.496204943020842
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.486805951529561
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.477394155275761
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.467869638133919
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.458190819567307
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.448375860497435
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.438485541286866
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.428585556619282
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.418717966739763
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.408889197841887
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.399075896996806
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.389245528889660
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.379373013700786
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.369446655470853
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.359465198635945
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.349424807632374
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.339314013858939
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.329114251387267
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.318815446949060
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.308424475726667
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.297971332053550
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.287497350693201
+
+ ----------------------------
+ MD STEP:          200 / 2000
+ ----------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.277035712007034
+
+ MD| ***************************************************************************
+ MD| Step number                                                             200
+ MD| Time [fs]                                                        100.000000
+ MD| Conserved quantity [hartree]                            -0.117132902831E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.008690             0.008926
+ MD| Energy drift per atom [K]           0.375608323794E+04   0.131057347810E+04
+ MD| Potential energy [hartree]         -0.117277035712E+03  -0.118006010217E+03
+ MD| Kinetic energy [hartree]            0.136629582830E+00   0.122472398808E+00
+ MD| Temperature [K]                             405.109469           363.133133
+ MD| Pressure [bar]                      4.929984585931E+04   2.722580509825E+04
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     155
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.266588223038383
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.256118086945065
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.245560045543272
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.234854948417876
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.223985896576551
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.213004067583455
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.202018502908487
+
+********************************************************************************
+* Value of r in Input =   3.315680 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.211705522793721
+
+********************************************************************************
+* Value of r in Input =   3.306044 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.207069722449972
+
+********************************************************************************
+* Value of r in Input =   3.295895 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.203020429085853
+
+********************************************************************************
+* Value of r in Input =   3.285258 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.199448131143015
+
+********************************************************************************
+* Value of r in Input =   3.274175 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.196166166815033
+
+********************************************************************************
+* Value of r in Input =   3.262695 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.192987046730281
+
+********************************************************************************
+* Value of r in Input =   3.250868 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.189797627257946
+
+********************************************************************************
+* Value of r in Input =   3.238744 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.186611726801772
+
+********************************************************************************
+* Value of r in Input =   3.226371 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.183564043449707
+
+********************************************************************************
+* Value of r in Input =   3.213791 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.180849497147818
+
+********************************************************************************
+* Value of r in Input =   3.201044 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.178631447503591
+
+********************************************************************************
+* Value of r in Input =   3.188168 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.176956590216463
+
+********************************************************************************
+* Value of r in Input =   3.175198 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.175715757235821
+
+********************************************************************************
+* Value of r in Input =   3.162164 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.174676083799170
+
+********************************************************************************
+* Value of r in Input =   3.149091 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.173566818355397
+
+********************************************************************************
+* Value of r in Input =   3.135995 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.172196970337041
+
+********************************************************************************
+* Value of r in Input =   3.122876 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.170542344004275
+
+********************************************************************************
+* Value of r in Input =   3.109716 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.168774369522083
+
+********************************************************************************
+* Value of r in Input =   3.096473 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.167209592237356
+
+********************************************************************************
+* Value of r in Input =   3.083074 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.166210943388876
+
+********************************************************************************
+* Value of r in Input =   3.069408 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.166069576813584
+
+********************************************************************************
+* Value of r in Input =   3.055327 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.166915387444476
+
+********************************************************************************
+* Value of r in Input =   3.040643 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.168770253807679
+
+********************************************************************************
+* Value of r in Input =   3.296864 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   3.025131 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.203974578558046
+
+********************************************************************************
+* Value of r in Input =   3.274537 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   3.008540 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.222116820534382
+
+********************************************************************************
+* Value of r in Input =   3.251408 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.990594 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.242266911940192
+
+********************************************************************************
+* Value of r in Input =   3.227229 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.971012 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.265026886914086
+
+********************************************************************************
+* Value of r in Input =   3.201751 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.949510 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.291220155523860
+
+********************************************************************************
+* Value of r in Input =   3.174730 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.925813 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.321802113020226
+
+********************************************************************************
+* Value of r in Input =   3.145930 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.899661 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.357741552934044
+
+********************************************************************************
+* Value of r in Input =   3.115127 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.870811 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.399936088943349
+
+********************************************************************************
+* Value of r in Input =   3.082113 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.839031 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.449202319084065
+
+********************************************************************************
+* Value of r in Input =   3.046686 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.804098 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.506359277577928
+
+********************************************************************************
+* Value of r in Input =   3.008652 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.765786 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.572375990477411
+
+********************************************************************************
+* Value of r in Input =   2.967810 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.723853 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.648547129453164
+
+********************************************************************************
+* Value of r in Input =   2.923945 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.678025 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.736652116140078
+
+********************************************************************************
+* Value of r in Input =   2.876811 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.627978 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.839078705247800
+
+********************************************************************************
+* Value of r in Input =   2.826122 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.573322 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -117.958916301175435
+
+********************************************************************************
+* Value of r in Input =   2.771536 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.513588 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.100076447797875
+
+********************************************************************************
+* Value of r in Input =   2.712640 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.448211 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.267514877796373
+
+********************************************************************************
+* Value of r in Input =   2.648939 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.376532 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.467664808153643
+
+********************************************************************************
+* Value of r in Input =   3.302332 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.579835 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.297809 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.737980959116953
+
+********************************************************************************
+* Value of r in Input =   3.281043 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.504618 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.211249 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -119.045778140193249
+
+********************************************************************************
+* Value of r in Input =   3.257727 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.422456 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.116091 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -119.423851809264619
+
+********************************************************************************
+* Value of r in Input =   3.232122 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.332404 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.011771 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -119.894083187911292
+
+********************************************************************************
+* Value of r in Input =   3.204072 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   2.233435 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+********************************************************************************
+* Value of r in Input =   1.898247 not in the spline range. Using =   3.349336 *
+********************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -120.485562612422740
+
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <62> and <13> are found at distance [au]       ***
+ *** 0.33533132E+01 that is less than [au]  0.35163181E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <65> and <21> are found at distance [au]       ***
+ *** 0.31437287E+01 that is less than [au]  0.35163181E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/           Geometry check failed due to close atomic contacts         *
+ *    |                                                                        *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                               fist_neighbor_lists.F:616 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            7 build_nonbonded_neighbor_lists
+            6 build_fist_neighbor_lists
+            5 list_control
+            4 fist_calc_energy_force
+            3 velocity_verlet
+            2 qs_mol_dyn_low
+            1 CP2K

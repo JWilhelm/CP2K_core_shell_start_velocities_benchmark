@@ -1,0 +1,695 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               4
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-23 00:18:38.799
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2009141
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      527d552
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-23 00:02:59
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             4
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             197406980     197394944     197406980     197397953
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              150513424     150513424     150513424     150513424
+ MEMORY| Slab                 38240472      38240472      38240472      38240472
+ MEMORY| SReclaimable         33180412      33180412      33180412      33180412
+ MEMORY| MemLikelyFree       370522056     370510020     370522056     370513029
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                               SPME
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         32        32        32
+ EWALD| Spline interpolation order                                             6
+
+ *** WARNING in force_fields_all.F:2177 :: CORE-SHELL model defined for ***
+ *** KIND (U) ignoring charge definition!                               ***
+
+
+ *** WARNING in force_fields_all.F:2177 :: CORE-SHELL model defined for ***
+ *** KIND (O) ignoring charge definition!                               ***
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                       NVE
+ MD_PAR| Number of time steps                                                 20
+ MD_PAR| Time step [fs]                                                 0.500000
+ MD_PAR| Temperature [K]                                              300.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Print MD information every                                  100 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates         20                                    run-pos-1.xyz
+ MD_PAR| Velocities           1                                    run-vel-1.xyz
+ MD_PAR| Energies             1                                       run-1.ener
+ MD_PAR| Dump                20                                    run-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.05105091675E+09   1.08148004095E+09   1.08155125511E+09
+ ROT|      x             -0.526950800657     -0.000000000002      0.849895789898
+ ROT|      y             -0.600967076339     -0.707106781186     -0.372610484498
+ ROT|      z             -0.600967076339      0.707106781187     -0.372610484495
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                         96
+ DOF| Number of intramolecular constraints                                     0
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                     285
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ *******************************************************************************
+ ***                     STARTING   SHELL- OPTIMIZATION                      ***
+ ***                           CONJUGATE GRADIENTS                           ***
+ *******************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.515813387890404
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              0
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                     -118.5158133879
+ OPT| Used time [s]                                                        0.006
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory [MiB]                                    150
+
+ --------------------------
+ OPTIMIZATION STEP:      1
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.445953694807031
+
+ *******************************************************************************
+ ***                          2PNT LINE SEARCH INFO                          ***
+ ***                                                                         ***
+ ***   DX (EVALUATED)=    0.307233          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.064223          DX (ACCEPTED )=    0.064223      ***
+ *******************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.523771079283733
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              1
+ OPT| Optimization method                                                     SD
+ OPT| Total energy [hartree]                                     -118.5237710793
+ OPT| Effective energy change [hartree]                            -0.0079576914
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.007
+ OPT|
+ OPT| Maximum step size                                             0.0245242765
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0037843528
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0621222451
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0070770978
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    150
+
+ --------------------------
+ OPTIMIZATION STEP:      2
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.523008145277629
+
+ *******************************************************************************
+ ***                          2PNT LINE SEARCH INFO                          ***
+ ***                                                                         ***
+ ***   DX (EVALUATED)=    0.128953          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.072031          DX (ACCEPTED )=    0.072031      ***
+ *******************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524988934659348
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              2
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                     -118.5249889347
+ OPT| Effective energy change [hartree]                            -0.0012178554
+ OPT| Decrease in energy                                                     YES
+ OPT| Used time [s]                                                        0.007
+ OPT|
+ OPT| Maximum step size                                             0.0246875028
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0042444462
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                              NO
+ OPT|
+ OPT| Maximum gradient                                              0.0322282683
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0043169482
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    150
+
+ --------------------------
+ OPTIMIZATION STEP:      3
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.520295121194550
+
+ *******************************************************************************
+ ***                          2PNT LINE SEARCH INFO                          ***
+ ***                                                                         ***
+ ***   DX (EVALUATED)=    0.087132          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.021702          DX (ACCEPTED )=    0.021702      ***
+ *******************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524922328344871
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              3
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                     -118.5249223283
+ OPT| Effective energy change [hartree]                             0.0000666063
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.006
+ OPT|
+ OPT| Maximum step size                                             0.0120484157
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                          NO
+ OPT|
+ OPT| RMS step size                                                 0.0012788062
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0063045340
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0011297613
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    150
+
+ --------------------------
+ OPTIMIZATION STEP:      4
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524550719131526
+
+ *******************************************************************************
+ ***                          2PNT LINE SEARCH INFO                          ***
+ ***                                                                         ***
+ ***   DX (EVALUATED)=    0.020033          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.004862          DX (ACCEPTED )=    0.004862      ***
+ *******************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524909747049350
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              4
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                     -118.5249097470
+ OPT| Effective energy change [hartree]                             0.0000125813
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.006
+ OPT|
+ OPT| Maximum step size                                             0.0018723148
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0002864767
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0018405677
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0004456446
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                               NO
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    150
+
+ --------------------------
+ OPTIMIZATION STEP:      5
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524893425613129
+
+ *******************************************************************************
+ ***                          2PNT LINE SEARCH INFO                          ***
+ ***                                                                         ***
+ ***   DX (EVALUATED)=    0.008176          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.003356          DX (ACCEPTED )=    0.003356      ***
+ *******************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524912442124958
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              5
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                     -118.5249124421
+ OPT| Effective energy change [hartree]                            -0.0000026951
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.006
+ OPT|
+ OPT| Maximum step size                                             0.0009680898
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0001977615
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0008271181
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                           NO
+ OPT|
+ OPT| RMS gradient                                                  0.0001760044
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    150
+
+ --------------------------
+ OPTIMIZATION STEP:      6
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524903492003091
+
+ *******************************************************************************
+ ***                          2PNT LINE SEARCH INFO                          ***
+ ***                                                                         ***
+ ***   DX (EVALUATED)=    0.003259          DX (THRESHOLD)=    0.250000      ***
+ ***   DX (FITTED   )=    0.001148          DX (ACCEPTED )=    0.001148      ***
+ *******************************************************************************
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524910834185420
+
+ OPT| **************************************************************************
+ OPT| Step number                                                              6
+ OPT| Optimization method                                                     CG
+ OPT| Total energy [hartree]                                     -118.5249108342
+ OPT| Effective energy change [hartree]                             0.0000016079
+ OPT| Decrease in energy                                                      NO
+ OPT| Used time [s]                                                        0.006
+ OPT|
+ OPT| Maximum step size                                             0.0002701606
+ OPT| Convergence limit for maximum step size                       0.0030000000
+ OPT| Maximum step size is converged                                         YES
+ OPT|
+ OPT| RMS step size                                                 0.0000676245
+ OPT| Convergence limit for RMS step size                           0.0015000000
+ OPT| RMS step size is converged                                             YES
+ OPT|
+ OPT| Maximum gradient                                              0.0002294861
+ OPT| Convergence limit for maximum gradient                        0.0004500000
+ OPT| Maximum gradient is converged                                          YES
+ OPT|
+ OPT| RMS gradient                                                  0.0000797405
+ OPT| Convergence limit for RMS gradient                            0.0003000000
+ OPT| RMS gradient is converged                                              YES
+ OPT| **************************************************************************
+ OPT| Estimated peak process memory after this step [MiB]                    150
+
+ *******************************************************************************
+ ***                    GEOMETRY OPTIMIZATION COMPLETED                      ***
+ *******************************************************************************
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                      300.000000
+ MD_VEL| COM velocity            -0.0000000000     0.0000000000     0.0000000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524910834185420
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.118524910834E+03
+ MD_INI| Kinetic energy [hartree]                             0.135381355926E+00
+ MD_INI| Temperature [K]                                              300.000000
+ MD_INI| Pressure [bar]                                       4.876765410952E+03
+ MD_INI| Cell volume [bohr^3]                                 8.826166410912E+03
+ MD_INI| Cell volume [ang^3]                                  1.307902905856E+03
+ MD_INI| Cell lengths [bohr]      2.06660450E+01  2.06660450E+01  2.06660450E+01
+ MD_INI| Cell lengths [ang]       1.09360000E+01  1.09360000E+01  1.09360000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524663702546945
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.524215010354538
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.523517289402889
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.522540908077872
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.521319240266962
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.519899152175071
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.518272329619919
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.516390028871456
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.514244044367757
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.511901585347232
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.509444471357057
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.506893096704516
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.504211330575288
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.501374182764863
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.498401329799066
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.495321925449105
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.492139797674270
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.488860129878560
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.485534869240240
+
+ --------------------------
+ MD STEP:           20 / 20
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.482243796694405
+
+ MD| ***************************************************************************
+ MD| Step number                                                              20
+ MD| Time [fs]                                                         10.000000
+ MD| Conserved quantity [hartree]                            -0.118389512322E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.003822             0.004162
+ MD| Energy drift per atom [K]           0.564323010353E-01   0.117077068733E-01
+ MD| Potential energy [hartree]         -0.118482243797E+03  -0.118508069411E+03
+ MD| Kinetic energy [hartree]            0.922911326904E-01   0.117866539625E+00
+ MD| Temperature [K]                             204.513684           261.187825
+ MD| Pressure [bar]                      7.411535233358E+03   5.674135243351E+03
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     151
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                            276     0.000     0.000     0.010     0.012
+ 2d_local                           136     0.000     0.000     0.009     0.011
+ 2d_l_bw_o_32_32_8                  102     0.008     0.010     0.008     0.010
+ 1d_local                           136     0.000     0.000     0.001     0.001
+ 1d_l_bw_o_32_174                   102     0.000     0.001     0.000     0.001
+ 2d_l_fw_o_32_32_8                   34     0.001     0.001     0.001     0.001
+ register_2d_local                    2     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_32_32_8           1     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_32_174                    34     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_32_32_8           1     0.000     0.000     0.000     0.000
+ register_1d_local                    2     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_32_174            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_32_174            1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  4           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 151
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast               26                      4.
+ MP_Allreduce         1241                    682.
+ MP_Sync                 1
+ MP_Alltoall           136                 178304.
+ MP_Wait              1088
+ MP_ISend              816                  19115.
+ MP_IRecv              816                  19115.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ F. Devynck, M. Iannuzzi, M. Krack.
+ Phys. Rev. B 85, 184103 (2012).
+ Frenkel pair recombinations in UO2: Importance of explicit description of 
+ polarizability in core-shell molecular dynamics simulations.
+ https://doi.org/10.1103/PhysRevB.85.184103
+
+ U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee, L. G. Pedersen.
+ J. Chem. Phys. 103, 8577-8593 (1995).
+ A smooth particle mesh Ewald method.
+ https://doi.org/10.1063/1.470117
+
+ P. J. Mitchell, D. Fincham.
+ J. Phys. Condens. Matter 5, 1031 (1993).
+ Shell model simulations by adiabatic dynamics.
+ https://doi.org/10.1088/0953-8984/5/8/006
+
+ B. G. Dick, A. W. Overhauser.
+ Phys. Rev. 112, 90 (1958).
+ Theory of the Dielectric Constants of Alkali Halide Crystals.
+ https://doi.org/10.1103/PhysRev.112.90
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.003    0.004    0.144    0.144
+ qs_mol_dyn_low                       1  2.0    0.003    0.003    0.132    0.135
+ fist_calc_energy_force              34  6.2    0.001    0.001    0.111    0.112
+ velocity_verlet                     20  3.0    0.001    0.002    0.075    0.077
+ force_nonbond                       34  7.2    0.054    0.063    0.054    0.063
+ setup_velocities                     1  3.0    0.000    0.000    0.045    0.045
+ initialize_velocities                1  4.0    0.000    0.000    0.045    0.045
+ optimize_shell_core                  1  5.0    0.000    0.000    0.045    0.045
+ geoopt_cg                            1  6.0    0.000    0.000    0.045    0.045
+ cp_cg_main                           1  7.0    0.000    0.001    0.045    0.045
+ cp_eval_at                          13  8.9    0.001    0.001    0.044    0.045
+ spme_evaluate                       34  7.2    0.003    0.003    0.042    0.042
+ fft_wrap_pw1pw2                    136  8.2    0.000    0.000    0.019    0.020
+ fft_wrap_pw1pw2_20                 136  9.2    0.001    0.001    0.019    0.020
+ cg_linmin                            6  8.0    0.000    0.000    0.019    0.019
+ linmin_2pnt                          6  9.0    0.000    0.000    0.019    0.019
+ fft3d_ps                           136 10.2    0.012    0.014    0.017    0.018
+ mp_sum_d                           998  6.3    0.012    0.018    0.012    0.018
+ md_write_output                     21  4.0    0.003    0.011    0.006    0.015
+ mp_sum_dm                          413  6.5    0.009    0.012    0.009    0.012
+ transfer_pw2rs                     102  8.2    0.000    0.000    0.010    0.011
+ transfer_pw2rs_20                  102  9.2    0.003    0.003    0.009    0.010
+ update_particle_set                120  4.0    0.000    0.000    0.007    0.010
+ md_output                           20  3.0    0.000    0.000    0.004    0.009
+ mp_waitany                         816 10.2    0.004    0.006    0.004    0.006
+ fist_create_force_env                1  2.0    0.000    0.000    0.005    0.005
+ fist_init                            1  3.0    0.000    0.001    0.005    0.005
+ pw_poisson_solve                    34  8.2    0.000    0.000    0.004    0.004
+ mp_max_l                            51  3.9    0.003    0.004    0.003    0.004
+ mp_alltoall_z22v                   136 12.2    0.003    0.004    0.003    0.004
+ x_to_yz                            102 11.2    0.001    0.001    0.003    0.004
+ fist_init_subsys                     1  4.0    0.000    0.000    0.003    0.003
+ transfer_rs2pw                      34  8.2    0.000    0.000    0.003    0.003
+ transfer_rs2pw_20                   34  9.2    0.001    0.001    0.003    0.003
+ ewald_pw_init                        1  5.0    0.000    0.000    0.002    0.003
+ write_trajectory                   210  5.0    0.001    0.002    0.002    0.003
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 2
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-23 00:18:39.246
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2009141
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
